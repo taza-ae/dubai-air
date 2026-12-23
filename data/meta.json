@@ -1,0 +1,77 @@
+{
+  "name": "dubai-air",
+  "place": "Dubai, United Arab Emirates",
+  "thresholds": {
+    "aod_hazy": 0.5,
+    "aod_very_hazy": 1.0,
+    "pm10_uae_24h_ug_m3": 150,
+    "pm10_who_24h_ug_m3": 45,
+    "pm2_5_who_24h_ug_m3": 15,
+    "low_visibility_m": 5000,
+    "dust_storm_visibility_m": 1000,
+    "well_observed_day_hours": 18
+  },
+  "monitor_suspect_period": [
+    "2022-04-01",
+    "2022-12-31"
+  ],
+  "normal_periods": {
+    "modelled": [
+      1991,
+      2019
+    ],
+    "aod": [
+      2001,
+      2025
+    ],
+    "airport": [
+      1993,
+      2024
+    ],
+    "forecast": [
+      2023,
+      2025
+    ]
+  },
+  "local_day_utc_offset_hours": 4,
+  "coverage": {
+    "modelled": [
+      "1980-01",
+      "2019-12"
+    ],
+    "aod": [
+      "2001-01-01",
+      "2026-09-29"
+    ],
+    "forecast": [
+      "2022-08-05",
+      "2026-12-22"
+    ],
+    "monitor": [
+      "2018-07-27",
+      "2026-03-27"
+    ],
+    "airport": [
+      "1983-01-01",
+      "2025-08-25"
+    ]
+  },
+  "modelled_cells": [
+    "25.0N_55.000E",
+    "25.0N_55.625E",
+    "25.5N_55.000E",
+    "25.5N_55.625E"
+  ],
+  "forecast_cells": [
+    "24.8N_55.2E",
+    "24.8N_55.6E",
+    "25.2N_55.2E",
+    "25.2N_55.6E"
+  ],
+  "rows": {
+    "aod_daily": 9403,
+    "forecast_daily": 1601,
+    "airport_days": 15567,
+    "modelled_months": 480
+  }
+}
