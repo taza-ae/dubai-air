@@ -1,0 +1,5 @@
+value,split_by,days_yes,days_no,median_on_yes_days,median_on_no_days,from,to
+forecast pm10 (ug/m3),airport reported dust,382,728,124.126,73.501,2022-08-05,2025-08-25
+forecast pm10 (ug/m3),airport reported dust with visibility 5 km or less,91,1019,142.499,80.599,2022-08-05,2025-08-25
+aerosol optical depth,airport reported dust,3886,5108,0.49,0.31,2001-01-01,2025-08-25
+aerosol optical depth,airport reported dust with visibility 5 km or less,1157,7837,0.57,0.36,2001-01-01,2025-08-25
