@@ -291,7 +291,7 @@ def main():
         return {"a": name_a, "b": name_b, "compared": what, "from": f"{j.year.min()}-{j.month.iloc[0]:02d}",
                 "to": f"{j.year.max()}-{j.month.iloc[-1]:02d}", "months": len(j),
                 "mean_a": j["a"].mean(), "mean_b": j["b"].mean(),
-                "correlation": j["a"].corr(j["b"]), "rank_correlation": j["a"].corr(j["b"], method="spearman"),
+                "correlation": j["a"].corr(j["b"]), "rank_correlation": j["a"].rank().corr(j["b"].rank()),
                 "correlation_without_season": anom["a"].corr(anom["b"])}
     full_air = air_m[air_m["days_reported"] == air_m["days_in_month"]]
     full_fc_m = fc_m[fc_m["days"] == fc_m["days_in_month"]]
