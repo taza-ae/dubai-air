@@ -1,0 +1,115 @@
+{
+  "name": "dubai-air",
+  "github": "taza-ae/dubai-air",
+  "doi": "",
+  "title": "Dubai Air: Dust, Haze and PM2.5",
+  "subtitle": "Dust, haze and fine particles over Dubai by month, five open sources",
+  "pretty_name": "Dubai air, dust, haze and fine particles",
+  "licence": {
+    "hf": {
+      "license": "cc-by-4.0"
+    },
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/*.csv",
+    "data/cells/*.csv",
+    "checks/*.csv",
+    "METHOD.md",
+    "SOURCES.md",
+    "FACTS.md",
+    "GAPS.md",
+    "DATA-DICTIONARY.md",
+    "LICENSE.md",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "llms.txt"
+  ],
+  "hf_images": [
+    "img/dust-clock.webp",
+    "img/hazy-days-calendar.png"
+  ],
+  "cover": ".github/social-preview.jpg",
+  "hf_tags": [
+    "dubai",
+    "uae",
+    "air-quality",
+    "dust",
+    "haze",
+    "pm25",
+    "pm10",
+    "aerosol",
+    "climate",
+    "open-data",
+    "time-series",
+    "tabular"
+  ],
+  "hf_size": "10K<n<100K",
+  "hf_configs": [
+    {
+      "config_name": "seasons",
+      "data_files": "data/seasons.csv",
+      "default": true
+    },
+    {
+      "config_name": "by_year",
+      "data_files": "data/by_year.csv"
+    },
+    {
+      "config_name": "trends",
+      "data_files": "data/trends.csv"
+    },
+    {
+      "config_name": "aod_daily",
+      "data_files": "data/aod_daily.csv"
+    },
+    {
+      "config_name": "aod_monthly",
+      "data_files": "data/aod_monthly.csv"
+    },
+    {
+      "config_name": "airport_monthly",
+      "data_files": "data/airport_monthly.csv"
+    },
+    {
+      "config_name": "monitor_daily",
+      "data_files": "data/monitor_daily.csv"
+    },
+    {
+      "config_name": "monitor_monthly",
+      "data_files": "data/monitor_monthly.csv"
+    },
+    {
+      "config_name": "forecast_daily",
+      "data_files": "data/forecast_daily.csv"
+    },
+    {
+      "config_name": "forecast_monthly",
+      "data_files": "data/forecast_monthly.csv"
+    },
+    {
+      "config_name": "modelled_monthly",
+      "data_files": "data/modelled_monthly.csv"
+    }
+  ],
+  "kaggle_keywords": [
+    "geography",
+    "earth and nature",
+    "pollution",
+    "asia",
+    "tabular",
+    "environment"
+  ],
+  "notebook_title": "Dubai air: starter notebook",
+  "sources": "NASA POWER, CERES SYN1deg daily aerosol optical depth (https://power.larc.nasa.gov/). NASA GSFC MERRA-2 GMI simulation, 1980 to 2019. Copernicus Atmosphere Monitoring Service global forecasts (CC BY 4.0) through Open-Meteo (https://open-meteo.com/, CC BY 4.0). NOAA Integrated Surface Database, Dubai International: counts only. US Department of State PM2.5 monitor through OpenAQ (https://openaq.org/): daily means only.",
+  "update_frequency": "monthly",
+  "credit_line": "Source: Taza (https://taza.ae), dubai-air",
+  "notebook_tags": [
+    "geography",
+    "asia",
+    "beginner",
+    "pandas"
+  ]
+}
