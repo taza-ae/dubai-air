@@ -1,0 +1,43 @@
+# Monthly: tops up the four live sources, rebuilds the tables, commits only when a number changed.
+# Pictures in img/ and the texts are redone by hand once a year (fonts differ on the runner).
+name: Monthly update
+
+on:
+  schedule:
+    - cron: "41 5 6 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -r requirements.txt
+      - run: python scripts/fetch_power.py --out source
+      - run: python scripts/fetch_cams.py --out source --last 8
+      - run: python scripts/fetch_monitor.py --out source --recent
+      - run: python scripts/fetch_station.py --out source --recent
+      - run: python scripts/build.py --source source --out .
+      - run: python -m unittest discover -s tests
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain data checks source)" ]; then
+            git config user.name "Taza"
+            git config user.email "info@taza.ae"
+            git add data checks source
+            git commit -m "Monthly update"
+            git push
+          else
+            echo "Nothing new."
+          fi

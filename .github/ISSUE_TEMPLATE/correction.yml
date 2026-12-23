@@ -1,0 +1,23 @@
+name: Correction
+description: A number, a source or a sentence is wrong
+labels: ["correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and row, or the sentence
+      placeholder: data/seasons.csv, month 7
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link that shows it

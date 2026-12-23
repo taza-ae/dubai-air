@@ -1,0 +1,16 @@
+name: Better source
+description: You know an open source we should use or compare with
+labels: ["source"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: What it holds, the period, and its terms of reuse
+    validations:
+      required: true
