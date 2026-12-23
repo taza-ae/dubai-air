@@ -38,6 +38,12 @@ MONITOR_DAY_HOURS = 18
 NORMAL_PERIODS = {"modelled": (1991, 2019), "aod": (2001, 2025), "airport": (1993, 2024), "forecast": (2023, 2025)}
 
 
+def rank_corr(a, b):
+    """Spearman rank correlation of two series: Pearson on average ranks, over the rows where both have a value."""
+    v = pd.concat([a, b], axis=1).dropna()
+    return v.iloc[:, 0].rank().corr(v.iloc[:, 1].rank())
+
+
 def write(df, path, digits=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if digits:
@@ -291,7 +297,7 @@ def main():
         return {"a": name_a, "b": name_b, "compared": what, "from": f"{j.year.min()}-{j.month.iloc[0]:02d}",
                 "to": f"{j.year.max()}-{j.month.iloc[-1]:02d}", "months": len(j),
                 "mean_a": j["a"].mean(), "mean_b": j["b"].mean(),
-                "correlation": j["a"].corr(j["b"]), "rank_correlation": j["a"].rank().corr(j["b"].rank()),
+                "correlation": j["a"].corr(j["b"]), "rank_correlation": rank_corr(j["a"], j["b"]),
                 "correlation_without_season": anom["a"].corr(anom["b"])}
     full_air = air_m[air_m["days_reported"] == air_m["days_in_month"]]
     full_fc_m = fc_m[fc_m["days"] == fc_m["days_in_month"]]
@@ -334,7 +340,7 @@ def main():
         diff = g["pm2_5"] - g["pm25"]
         rows_g.append({"year": label, "days": len(g), "monitor_mean": g["pm25"].mean(), "forecast_mean": g["pm2_5"].mean(),
                        "bias": diff.mean(), "mean_abs_error": diff.abs().mean(), "correlation": g["pm25"].corr(g["pm2_5"]),
-                       "rank_correlation": g["pm25"].corr(g["pm2_5"], method="spearman"),
+                       "rank_correlation": rank_corr(g["pm25"], g["pm2_5"]),
                        "days_over_15_monitor": int((g["pm25"] > PM25_WHO_24H).sum()),
                        "days_over_15_forecast": int((g["pm2_5"] > PM25_WHO_24H).sum())})
     write(pd.DataFrame(rows_g), f"{C}/forecast_against_monitor.csv",
