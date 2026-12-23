@@ -1,0 +1,36 @@
+# dubai-air
+
+> Dust, haze and fine particles over Dubai at city level, from five open sources kept side by side: daily aerosol optical depth since 2001 (CERES SYN1deg through NASA POWER), dust and visibility reports of Dubai International since 1983 (NOAA), PM2.5 of one ground monitor from 2018 to 2026 (US Department of State through OpenAQ), the Copernicus CAMS forecast model since August 2022, and a NASA simulation from 1980 to 2019. Hazy and dusty days by month, the average year, trends with a significance test, and tests of the models against the ground monitor.
+
+Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Credit line: Source: Taza (https://taza.ae), dubai-air. Please link to https://taza.ae when you use or quote it.
+Licence: data, pictures and text CC BY 4.0; code MIT. Sources are named in SOURCES.md.
+
+## Files
+
+- [data/seasons.csv](https://github.com/taza-ae/dubai-air/blob/main/data/seasons.csv): the average month in every source
+- [data/by_year.csv](https://github.com/taza-ae/dubai-air/blob/main/data/by_year.csv): every source by year
+- [data/aod_daily.csv](https://github.com/taza-ae/dubai-air/blob/main/data/aod_daily.csv): daily haze since 2001
+- [data/airport_monthly.csv](https://github.com/taza-ae/dubai-air/blob/main/data/airport_monthly.csv): dust and visibility at the airport since 1983
+- [data/monitor_daily.csv](https://github.com/taza-ae/dubai-air/blob/main/data/monitor_daily.csv): PM2.5 at the ground monitor, 2018 to 2026
+- [data/forecast_daily.csv](https://github.com/taza-ae/dubai-air/blob/main/data/forecast_daily.csv): CAMS model since August 2022
+- [data/modelled_monthly.csv](https://github.com/taza-ae/dubai-air/blob/main/data/modelled_monthly.csv): NASA simulation, 1980 to 2019
+- [checks/](https://github.com/taza-ae/dubai-air/tree/main/checks/): the sources tested against each other
+- [FACTS.md](https://github.com/taza-ae/dubai-air/blob/main/FACTS.md): ten facts with their files
+- [METHOD.md](https://github.com/taza-ae/dubai-air/blob/main/METHOD.md): method, tests and limits
+- [DATA-DICTIONARY.md](https://github.com/taza-ae/dubai-air/blob/main/DATA-DICTIONARY.md): every column
+
+## Key figures
+
+Hazy days (aerosol optical depth of 0.5 or more, 2001 to 2025): 27 in July, 21 in August, 15 in June, about 1 a month from
+November to January. Yearly: 57 in 2020 (fewest), 159 in 2025 (most). PM2.5 at the one open ground monitor: 41 µg/m³ over
+2,029 days, 2018 to 2026; 55 in July, about 30 in winter; 97% of days above the WHO daily guideline of 15. Dust days at the
+airport: 240 in 2008, 88 in 2024.
+
+Observed: airport_ and monitor_ columns. Modelled: aod_, forecast_ and modelled_ columns. modelled_pm25 is about half too
+high; quote the monitor instead and say it is one place. This is not health advice. No street or district figures exist here.
+
+## About Taza
+
+Taza (https://taza.ae) makes a free map of Dubai home sale and rent prices built on open Dubai Land Department
+records. Research: https://taza.ae/research/ · Data sources: https://taza.ae/data-sources/
