@@ -12,6 +12,7 @@ import glob
 import json
 import math
 import os
+from decimal import ROUND_HALF_EVEN, Decimal
 
 import numpy as np
 import pandas as pd
@@ -44,13 +45,31 @@ def rank_corr(a, b):
     return v.iloc[:, 0].rank().corr(v.iloc[:, 1].rank())
 
 
+def settle(df):
+    """Drop the floating-point noise of a mean (the 16th digit differs between library versions).
+
+    Without this a mean of exactly 41.75 or 45 can land on either side of a rounding step or a threshold.
+    """
+    df = df.copy()
+    for col in df.select_dtypes("float"):
+        df[col] = [round(float(v), 9) for v in df[col]]
+    return df
+
+
+def round_decimal(v, d):
+    """Decimal rounding, halves to the even digit: the same result under every numpy and pandas."""
+    if pd.isna(v):
+        return np.nan
+    return float(Decimal(repr(round(float(v), 9))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_EVEN))
+
+
 def write(df, path, digits=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if digits:
         df = df.copy()
         for col, d in digits.items():
             if col in df:
-                df[col] = df[col].round(d)
+                df[col] = [round_decimal(v, d) for v in df[col]]
     text = df.to_csv(index=False, lineterminator="\n")
     if os.path.exists(path) and open(path).read() == text:
         return
@@ -95,7 +114,7 @@ def modelled(src):
     })
     area = out.drop(columns="cell").groupby(["year", "month"], as_index=False).mean()
     area["dust_share_of_aod"] = area["dust_aod"] / area["aod"]
-    return area, out, defects
+    return settle(area), out, defects
 
 
 # ---- 2. daily aerosol optical depth, 2001 on -----------------------------------------------------------
@@ -108,7 +127,7 @@ def aod(src):
         hazy_days=("aod", lambda s: int((s >= AOD_HAZY).sum())),
         very_hazy_days=("aod", lambda s: int((s >= AOD_VERY_HAZY).sum()))).reset_index()
     m["days_in_month"] = [calendar.monthrange(y, mo)[1] for y, mo in zip(m["year"], m["month"])]
-    return d, m
+    return d, settle(m)
 
 
 # ---- 3. forecast model (CAMS), hourly from August 2022 ---------------------------------------------------
@@ -120,11 +139,12 @@ def forecast(src):
                                            dust=("dust", "mean"), aod=("aod", "mean")).reset_index()
     cells = cells[cells["hours"] == 24]
     hourly_area = h.groupby("time", as_index=False)[["pm10", "pm2_5", "dust", "aod"]].mean()
+    hourly_area = settle(hourly_area)
     hourly_area["date"] = (hourly_area["time"] + pd.Timedelta(hours=LOCAL_OFFSET_HOURS)).dt.floor("D")
     d = hourly_area.groupby("date").agg(hours=("pm10", "size"), pm10=("pm10", "mean"), pm2_5=("pm2_5", "mean"),
                                         dust=("dust", "mean"), aod=("aod", "mean"),
                                         pm10_peak_hour=("pm10", "max")).reset_index()
-    d = d[d["hours"] == 24].drop(columns="hours")
+    d = settle(d[d["hours"] == 24].drop(columns="hours"))
     d["year"], d["month"] = d["date"].dt.year, d["date"].dt.month
     m = d.groupby(["year", "month"]).agg(
         days=("pm10", "size"), pm10_mean=("pm10", "mean"), pm2_5_mean=("pm2_5", "mean"),
@@ -134,7 +154,7 @@ def forecast(src):
         days_pm2_5_over_15=("pm2_5", lambda s: int((s > PM25_WHO_24H).sum())),
         hazy_days_aod=("aod", lambda s: int((s >= AOD_HAZY).sum()))).reset_index()
     m["days_in_month"] = [calendar.monthrange(y, mo)[1] for y, mo in zip(m["year"], m["month"])]
-    return d, m, cells.drop(columns="hours")
+    return d, settle(m), cells.drop(columns="hours")
 
 
 # ---- 4. airport observer, 1983 on -------------------------------------------------------------------------
@@ -167,7 +187,7 @@ def monitor(src):
     m = ok.groupby(["year", "month"]).agg(days=("pm25", "size"), pm25_mean=("pm25", "mean"),
                                           pm25_median=("pm25", "median"), pm25_max_day=("pm25", "max"),
                                           days_over_15=("pm25", lambda s: int((s > PM25_WHO_24H).sum()))).reset_index()
-    return d, m
+    return d, settle(m)
 
 
 def main():
@@ -229,6 +249,7 @@ def main():
                                 monitor_days_pm25_over_15=("pm25", lambda s: int((s > PM25_WHO_24H).sum()))).reset_index()
     ym = ym[ym["monitor_days"] >= 300]        # most of the year, every season present
     by_year = years.merge(y_mod, "left").merge(ya, "left").merge(yp, "left").merge(yf, "left").merge(ym, "left")
+    by_year = settle(by_year)
     for c in by_year.columns:
         if c.endswith("_days") or "_days_" in c:
             by_year[c] = by_year[c].astype("Int64")
