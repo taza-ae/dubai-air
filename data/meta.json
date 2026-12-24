@@ -46,7 +46,7 @@
     ],
     "forecast": [
       "2022-08-05",
-      "2026-12-22"
+      "2026-12-23"
     ],
     "monitor": [
       "2018-07-27",
@@ -71,7 +71,7 @@
   ],
   "rows": {
     "aod_daily": 9403,
-    "forecast_daily": 1601,
+    "forecast_daily": 1602,
     "airport_days": 16028,
     "modelled_months": 480
   }
