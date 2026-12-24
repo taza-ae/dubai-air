@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is dust season in Dubai? Dust and haze by month | Taza</title>
+<meta name="description" content="June to September, with the peak in July: 27 of its 31 days are hazy. Pick a month, turn the years from 2001 and see every day. Free data.">
+<link rel="canonical" href="https://taza-ae.github.io/dubai-air/">
+<link rel="alternate" hreflang="en" href="https://taza-ae.github.io/dubai-air/">
+<link rel="alternate" hreflang="ar" href="https://taza-ae.github.io/dubai-air/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://taza-ae.github.io/dubai-air/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taza">
+<meta property="og:title" content="When is dust season in Dubai? Dust and haze by month">
+<meta property="og:description" content="June to September, with the peak in July: 27 of its 31 days are hazy. Pick a month, turn the years from 2001 and see every day. Free data.">
+<meta property="og:url" content="https://taza-ae.github.io/dubai-air/">
+<meta property="og:image" content="https://taza-ae.github.io/dubai-air/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Dubai air: dust, haze and fine particles by month", "description": "June to September, with the peak in July: 27 of its 31 days are hazy. Pick a month, turn the years from 2001 and see every day. Free data.", "url": "https://taza-ae.github.io/dubai-air/", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "temporalCoverage": "1980/..", "spatialCoverage": {"@type": "Place", "name": "Dubai, United Arab Emirates"}, "creator": {"@type": "Organization", "name": "Taza", "url": "https://taza.ae/"}, "sameAs": "https://github.com/taza-ae/dubai-air", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/taza-ae/dubai-air/main/data/seasons.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/taza-ae/dubai-air/main/data/by_year.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/taza-ae/dubai-air/main/data/aod_daily.csv"}]}</script>
+</head>
+<body>
+<a class="skip" href="#days">Skip to the charts</a>
+<div class="sky">
+  <header class="wrap bar">
+    <a class="brand" href="https://taza.ae/" dir="ltr">taza.ae</a>
+    <nav>
+      <a href="ar.html" hreflang="ar" lang="ar">العربية</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    </nav>
+  </header>
+  <main class="wrap hero">
+    <h1>When is dust season in Dubai?</h1>
+    <p class="lead">June to September, with the peak in July. November to January is the clear time, with about one hazy day a month. Tap a month on the ring.</p>
+    <div class="stage" dir="ltr">
+      <canvas width="900" height="900" role="img" aria-label="Ring of a year in Dubai, one bar a day. The longer the bar, the more dust and other particles in the air."></canvas>
+      <div class="now" dir="ltr" aria-live="polite"><span></span><b></b><p></p></div>
+    </div>
+    <div class="key"><span><i></i>clear day</span><span><i class="h"></i>hazy day</span><span>longer bar: more in the air</span></div>
+    <div class="when"><span id="which"></span><button id="avg" type="button" aria-pressed="true">Average year</button></div>
+    <div class="drive">
+      <button class="play" type="button" aria-pressed="false" aria-label="Play the years"><svg class="go" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M6 3.6v14.8c0 .8.9 1.3 1.6.8l11-7.4a1 1 0 0 0 0-1.6l-11-7.4c-.7-.5-1.6 0-1.6.8z"/></svg><svg class="pause" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5"/><rect x="13" y="3" width="5" height="16" rx="1.5"/></svg></button>
+      <div class="years"><span class="seg old"></span><span class="seg new"></span>
+        <label class="sr" for="year">Year</label><input id="year" type="range" min="2001" max="2025" step="1" value="2025">
+        <div class="ends"><span><bdi dir="ltr">first satellites</bdi><br>2001</span><span><bdi dir="ltr">new satellite</bdi><br>2022</span></div></div>
+    </div>
+    <p class="note" hidden></p>
+    <div class="month-card">
+      <h2><small>In an average year</small><span id="m-name"></span>: <span id="m-kind"></span></h2>
+      <dl>
+        <div><dt>the airport reports dust</dt><dd><b id="s-dust"></b> <span data-days>days</span></dd></div>
+        <div><dt>dust cuts visibility at the airport to 5 km or less</dt><dd><b id="s-low"></b> <span data-days>days</span></dd></div>
+        <div><dt>fine dust (PM2.5) at a ground monitor near the Creek. The WHO daily guideline is 15</dt><dd><b id="s-pm"></b> µg/m³</dd></div>
+      </dl>
+    </div>
+  </main>
+</div>
+
+<div class="wrap">
+  <section class="part" id="days">
+    <div class="head"><h2>Every day of <span id="d-year">2025</span></h2><label>Year <select id="pick"></select></label></div>
+    <p class="sub"><b id="d-count"></b> were hazy. One square is one day. The stronger its colour, the more dust and other particles hung in the air.</p>
+    <figure><div class="ramp"><i></i><span>0</span><span style="left:40%"><bdi>0.5 hazy</bdi></span><span class="end">1.25</span></div>
+    <div class="chart" id="c-days" data-label="Grid of every day of the chosen year, months down and days across, coloured by the amount of particles in the air."></div>
+    <figcaption>The scale is aerosol optical depth: how strongly particles in the air dim sunlight. We call a day hazy from 0.5.</figcaption></figure>
+  </section>
+
+  <section class="part">
+    <h2>July or August leads almost every year</h2>
+    <p class="sub">Hazy days in every month since 2001, with the number where there are 25 or more. One of the two was the haziest month in 24 of the 25 years to 2025; in 2012 it was May.</p>
+    <figure><div class="ramp"><i></i><span>0</span><span class="end"><bdi>31 days</bdi></span></div>
+    <div class="chart" id="c-months" data-label="Hazy days in every month since 2001. July and August are dark in nearly every year, November to January almost empty."></div>
+    <figcaption>The line marks April 2022, when the source moved to <a href="https://www.earthdata.nasa.gov/data/alerts-outages/ceres-edition-4b-level-3-syn1-deg-data-product-released">another satellite</a>. From 2022 to 2025 the table shows about 149 hazy days a year, from 2001 to 2021 about 105. Dust reports at the airport did not rise, so do not read this as the air getting worse.</figcaption></figure>
+  </section>
+
+  <section class="part">
+    <h2>Dust at the airport peaked in 2008</h2>
+    <p class="sub">Days a year when Dubai International reported dust in the air at least once: 240 in 2008, 90 in 2024, 163 in 2025.</p>
+    <figure><ul class="legend" id="legend"></ul><div class="chart" id="c-airport" data-label="Columns of days with dust at Dubai International each year from 1993, with the highest in 2008."></div>
+    <figcaption>Counted from the airport's own weather reports. In 2021 and 2022 ten months of the three-hourly reports are missing, so these years stay empty.</figcaption></figure>
+  </section>
+
+  <section class="part">
+    <h2>How to read it</h2>
+    <div class="facts">
+      <div><h3>Haze is not dust on your balcony</h3><p>The ring counts particles in the whole column of air. A layer two kilometres up makes a pale sky and clean streets.</p></div>
+      <div><h3>One monitor is not a city</h3><p>The ground monitor averaged 41 µg/m³ of PM2.5 over 2,029 days from 2018 to 2026, and 97% of those days were above the WHO guideline. It stands at one spot. Much of it is desert dust.</p></div>
+      <div><h3>For today, look elsewhere</h3><p>These pages show what is usual, and they are not health advice. For the air right now use the official <a href="https://airquality.ncm.gov.ae/">UAE air quality platform</a>.</p></div>
+    </div>
+    <details id="table"><summary>The average year in a table</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Month</th><th scope="col">Hazy days</th><th scope="col">Dust at the airport, days</th><th scope="col">Dust and 5 km or less, days</th><th scope="col">PM2.5, µg/m³</th></tr></thead><tbody></tbody></table></div></details>
+  </section>
+
+  <section class="part">
+    <h2>Take the data</h2>
+    <ul class="links">
+      <li><a href="https://github.com/taza-ae/dubai-air">Files and scripts on GitHub</a></li>
+      <li><a href="https://github.com/taza-ae/dubai-air/blob/main/METHOD.md">Method and tests</a></li>
+      <li><a href="https://huggingface.co/datasets/taza-ae/dubai-air">Hugging Face</a></li>
+      <li><a href="https://www.kaggle.com/datasets/tazaae/dubai-air">Kaggle</a></li>
+    </ul>
+  </section>
+
+  <aside class="taza">
+    <img src="cover-art.jpg" width="1000" height="720" loading="lazy" alt="An octopus in a white headband wipes desert dust off a window and opens an arc of blue sky.">
+    <div><h2>Looking for a home under this sky?</h2><p>Taza is a free map of Dubai homes: what buildings across the city sell and rent for, from official records.</p><a class="go-map" href="https://taza.ae/">Open the map</a></div>
+  </aside>
+
+  <footer>
+    <p>Free to use under CC BY 4.0. Please credit <b>Taza (<a href="https://taza.ae/">taza.ae</a>), dubai-air</b>. More: <a href="https://taza.ae/open-data/">all open data from Taza</a>.</p>
+    <p>Sources: haze from CERES SYN1deg through the <a href="https://power.larc.nasa.gov/">NASA POWER</a> project, a model fed with satellite data; airport reports from NOAA's <a href="https://doi.org/10.25921/jp3d-3v19">Global Historical Climatology Network hourly</a>; PM2.5 from the US Department of State monitor through <a href="https://openaq.org/">OpenAQ</a>. None of them has reviewed this page.</p>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
