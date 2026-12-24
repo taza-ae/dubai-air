@@ -58,7 +58,7 @@ def style(ax, t, grid=True):
 def finish(fig, t, title, subtitle, note, path):
     fig.text(0.06, 0.955, title, color=t["text"], fontsize=18, fontweight="bold", ha="left", va="top")
     fig.text(0.06, 0.893, subtitle, color=t["text2"], fontsize=11.5, ha="left", va="top")
-    fig.text(0.06, 0.055, note, color=t["text2"], fontsize=9.5, ha="left", va="bottom")
+    fig.text(0.06, 0.05, note, color=t["text2"], fontsize=9.5, ha="left", va="bottom", linespacing=1.35)
     fig.text(0.06, 0.02, CREDIT, color=t["text2"], fontsize=9.5, ha="left", va="bottom")
     fig.savefig(path, dpi=160, facecolor=t["surface"])
     plt.close(fig)
@@ -90,15 +90,19 @@ def chart_calendar(data, path, t):
     ax.set_yticklabels(MONTHS)
     ax.set_xticks([i + 0.5 for i, y in enumerate(years) if y % 5 == 0 or i == 0])
     ax.set_xticklabels([y for i, y in enumerate(years) if y % 5 == 0 or i == 0])
-    ky, kx = 0.822, 0.70           # key: one ramp, 0 to 31 days
+    c = years.index(2022)      # April 2022, MODIS gives way to VIIRS: the line steps from March to April of that column
+    ax.plot([c + 1, c + 1, c, c], [-0.1, 3, 3, 12.1], color=t["text"], lw=1.5, ls=(0, (6, 3)), clip_on=False)
+    ax.text(c + 0.9, -0.15, "new satellite", ha="right", va="bottom", fontsize=9.5, color=t["text"])
+    ky, kx = 0.853, 0.70           # key: one ramp, 0 to 31 days
     k = fig.add_axes([kx, ky, 0.20, 0.018])
     k.imshow(np.linspace(0, 1, 200)[None, :], aspect="auto", cmap=cmap)
     k.axis("off")
     fig.text(kx - 0.008, ky + 0.009, "0", color=t["text2"], fontsize=10, ha="right", va="center")
     fig.text(kx + 0.208, ky + 0.009, "31 days", color=t["text2"], fontsize=10, ha="left", va="center")
     finish(fig, t, "Dubai's haze has a season, and it is July",
-           "Days a month with aerosol optical depth of 0.5 or more; numbers where 25 days or more",
-           "NASA CERES SYN1deg through NASA POWER, one-degree cell over Dubai. Model fed with satellite data.", path)
+           "Days a month with aerosol optical depth of 0.5 or more; numbers where 25 or more",
+           "NASA CERES SYN1deg through NASA POWER, a model fed with satellite data. From April 2022 the satellite is another one: "
+           "do not compare\nyears across the dashed line.", path)
 
 
 def chart_airport(data, path, t):
@@ -112,7 +116,11 @@ def chart_airport(data, path, t):
     ax.bar(y["year"], low, 0.74, color=t["s2"], edgecolor=t["surface"], linewidth=1.4, label="Dust with visibility of 5 km or less")
     ax.bar(y["year"], rest, 0.74, bottom=low, color=t["s1"], edgecolor=t["surface"], linewidth=1.4, label="Dust, visibility above 5 km")
     tot = low + rest
-    for i in sorted({int(np.argmax(tot)), len(tot) - 1}):
+    gap = sorted(set(range(int(y["year"].min()), int(y["year"].max()))) - set(y["year"]))
+    if gap:                                    # years with reports missing: a named gap, not a low bar
+        ax.axvspan(gap[0] - 0.45, gap[-1] + 0.45, color=t["empty"], zorder=0)
+        ax.text((gap[0] + gap[-1]) / 2.0, 6, "reports\nmissing", ha="center", va="bottom", fontsize=9.5, color=t["text2"])
+    for i in sorted({int(np.argmax(tot)), len(tot) - 2, len(tot) - 1}):
         ax.text(y["year"].values[i], tot[i] + 4, "%d" % tot[i], ha="center", va="bottom", color=t["text"], fontsize=11)
     ax.set_xlim(y["year"].min() - 0.7, y["year"].max() + 0.7)
     ax.set_ylim(0, 275)
@@ -122,7 +130,7 @@ def chart_airport(data, path, t):
         x.set_color(t["text"])
     finish(fig, t, "Dust days at the airport peaked in 2008",
            "Days a year when Dubai International reported dust in the air at least once",
-           "Counted from hourly reports in the NOAA Integrated Surface Database. Reporting habits changed over the years.", path)
+           "Counted from the airport's weather reports in NOAA GHCNh. Reporting habits changed over the years.", path)
 
 
 def chart_monitor(data, path, t):
@@ -194,7 +202,7 @@ def dust_clock(data, out, mp4=None, ffmpeg="ffmpeg", title=None):
         q.text((cx, cy - 22 * SS), str(year), font=F["y"], fill="#ffffff", anchor="mm")
         q.text((cx, cy + 40 * SS), "%d hazy days" % days, font=F["h"], fill="#e8c27a", anchor="mm")
         q.text((24 * SS, (S + 26) * SS), "Haze over Dubai, day by day. Rings: optical depth 0.5 and 1.0", font=F["s"], fill="#a9b8c6", anchor="lm")
-        q.text((24 * SS, (S + 47) * SS), "NASA CERES SYN1deg, five-day mean", font=F["s"], fill="#71859a", anchor="lm")
+        q.text((24 * SS, (S + 47) * SS), "NASA CERES SYN1deg, five-day mean" + (". Another satellite since April 2022" if year >= 2022 else ""), font=F["s"], fill="#71859a", anchor="lm")
         q.text(((S - 24) * SS, (S + 36) * SS), "taza.ae", font=F["w"], fill="#ffffff", anchor="rm")
         return im.resize((S, S + 64), Image.LANCZOS)
 
