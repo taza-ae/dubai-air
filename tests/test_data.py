@@ -84,7 +84,36 @@ class Air(unittest.TestCase):
         ok = [float(r["pm25"]) for r in rows("data", "monitor_daily.csv") if r["flag"] == "ok" and r["date"] < "2026-04"]
         self.assertAlmostEqual(sum(ok) / len(ok), 41, delta=1)
         y = {r["year"]: r for r in rows("data", "by_year.csv")}
-        self.assertEqual((y["2008"]["airport_dust_days"], y["2024"]["airport_dust_days"]), ("240", "88"))
+        self.assertEqual((y["2008"]["airport_dust_days"], y["2024"]["airport_dust_days"]), ("240", "90"))
+        self.assertEqual((y["2025"]["airport_dust_days"], y["2025"]["airport_dust_low_visibility_days"]), ("163", "40"))
+
+
+    def test_years_without_three_hourly_reports_are_blank(self):
+        """Since 2013 light dust stands almost only in the SYNOP reports; 2021 and 2022 lack ten months of them."""
+        for r in rows("data", "by_year.csv"):
+            if r["airport_dust_days"] and int(r["year"]) >= 2013:
+                self.assertGreaterEqual(int(r["airport_days_with_synoptic_reports"]), 300, r["year"])
+        y = {r["year"]: r for r in rows("data", "by_year.csv")}
+        for year in ("2021", "2022"):
+            for c in ("airport_dust_days", "airport_dust_low_visibility_days", "airport_haze_only_days"):
+                self.assertEqual(y[year][c], "", (year, c))
+
+    def test_no_haze_trend_crosses_the_change_of_satellite(self):
+        change = json.loads(text("data", "meta.json"))["aod_input_change"]
+        self.assertEqual(change, "2022-04")
+        for r in rows("data", "trends.csv"):
+            if r["series"].startswith("aod_"):
+                self.assertLess(int(r["to_year"]), int(change[:4]), r)
+        kinds = {r["year"]: r["aod_input"] for r in rows("data", "by_year.csv") if r["aod_mean"]}
+        self.assertEqual((kinds["2021"], kinds["2022"], kinds["2023"]), ("MODIS", "both", "VIIRS"))
+
+    def test_the_haziest_year_never_stands_without_its_caveat(self):
+        """159 hazy days in 2025 come from another satellite than the years before 2022."""
+        for doc in ("README.md", "FACTS.md", "llms.txt"):
+            for part in re.split(r"\n\s*\n|\n(?=- |\d+\. )", text(doc)):
+                if "159" in part:
+                    self.assertIn("2022", part, doc)
+                    self.assertIn("satellite", part, doc)
 
 
 class Repository(unittest.TestCase):
@@ -112,11 +141,11 @@ class Repository(unittest.TestCase):
             self.assertEqual({len(x) for x in r}, {len(r[0])}, p)
 
     def test_local_links_exist(self):
-        for doc in ("README.md", "METHOD.md", "SOURCES.md", "LICENSE.md"):
-            for link in re.findall(r"\]\(([^)#]+)\)|(?:src|srcset)=\"([^\"]+)\"", text(doc)):
+        for doc in ("README.md", "METHOD.md", "SOURCES.md", "LICENSE.md", "docs/index.html", "docs/ar.html"):
+            for link in re.findall(r"\]\(([^)#]+)\)|(?:src|srcset)=\"([^\"]+)\"", text(*doc.split("/"))):
                 link = link[0] or link[1]
                 if not link.startswith("http"):
-                    self.assertTrue(os.path.exists(os.path.join(ROOT, link)), doc + " -> " + link)
+                    self.assertTrue(os.path.exists(os.path.join(ROOT, os.path.dirname(doc), link)), doc + " -> " + link)
 
     def test_edition_limits(self):
         e = json.loads(text(".github", "editions", self.NAME, "edition.json"))

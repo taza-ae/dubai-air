@@ -12,11 +12,13 @@ Five sources side by side, one row a year; a cell is empty when the source has n
 | `modelled_pm25` | NASA simulation: PM2.5 (µg/m³), about half too high against the monitor |
 | `modelled_dust` | NASA simulation: dust of all sizes (µg/m³) |
 | `modelled_aod` | NASA simulation: aerosol optical depth |
+| `aod_input` | Satellite sensors behind the optical depth: MODIS to 2021, both in 2022, VIIRS from 2023. Do not compare across the change |
 | `aod_mean` | Mean daily aerosol optical depth, CERES SYN1deg |
 | `aod_hazy_days` | Days with optical depth of 0.5 or more |
 | `aod_very_hazy_days` | Days with optical depth of 1.0 or more |
 | `airport_days_well_observed` | Days with airport reports in at least 18 hours |
-| `airport_dust_days` | Days with dust or sand reported at least once |
+| `airport_days_with_synoptic_reports` | Days with at least four three-hourly weather (SYNOP) reports; since 2013 light dust is noted almost only in them |
+| `airport_dust_days` | Days with dust or sand reported at least once; blank for 2021 and 2022, when the three-hourly reports are missing for ten months |
 | `airport_dust_low_visibility_days` | Days with dust and visibility of 5 km or less in the same hour |
 | `airport_dust_storm_days` | Days with dust and visibility of 1 km or less in the same hour |
 | `airport_haze_only_days` | Days with haze reported and no dust |
@@ -30,7 +32,7 @@ Five sources side by side, one row a year; a cell is empty when the source has n
 
 ## `data/seasons.csv`
 
-The average calendar month in each source. Periods: simulation 1991-2019, optical depth 2001-2025, airport 1993-2024, forecast 2023-2025, monitor 2018-2026.
+The average calendar month in each source. Periods: simulation 1991-2019, optical depth 2001-2025, airport 1993-2025, forecast 2023-2025, monitor 2018-2026.
 
 | Column | Meaning |
 |---|---|
@@ -101,6 +103,7 @@ Dust, haze and visibility at Dubai International by month, 1983 on.
 | `month` | Month |
 | `days_reported` | Days with any report |
 | `days_well_observed` | Days with reports in at least 18 hours |
+| `days_with_synoptic_reports` | Days with at least four three-hourly weather (SYNOP) reports; since 2013 light dust is noted almost only in them |
 | `dust_days` | Days with dust or sand reported |
 | `dust_low_visibility_days` | Days with dust and visibility of 5 km or less in the same hour |
 | `dust_storm_days` | Days with dust and visibility of 1 km or less in the same hour |
@@ -108,6 +111,7 @@ Dust, haze and visibility at Dubai International by month, 1983 on.
 | `low_visibility_days` | Days with visibility of 5 km or less in three hours or more, any cause, fog included |
 | `median_visibility_km` | Median of the daily median visibility (km); reports stop at about 10 km |
 | `days_in_month` | Calendar days |
+| `complete` | yes when the month can be compared: from 2013 on it needs four fifths of its days well observed and with three-hourly reports |
 
 ## `data/monitor_daily.csv`
 
@@ -207,6 +211,7 @@ Days or months of data per source and year.
 | `forecast_days` | Full days of the forecast model |
 | `airport_days_reported` | Days with any airport report |
 | `airport_days_well_observed` | Days with reports in at least 18 hours |
+| `airport_days_with_synoptic_reports` | Days with at least four three-hourly weather (SYNOP) reports; since 2013 light dust is noted almost only in them |
 | `modelled_months` | Months of the simulation |
 | `monitor_days_ok` | Good days at the ground monitor |
 
@@ -226,6 +231,16 @@ Forecast model PM2.5 against the ground monitor on the same days.
 | `rank_correlation` | Spearman correlation |
 | `days_over_15_monitor` | Days above 15 at the monitor |
 | `days_over_15_forecast` | Days above 15 in the model |
+
+## `checks/last_checked.csv`
+
+When each live source was last asked, and the newest day it had.
+
+| Column | Meaning |
+|---|---|
+| `source` | Source asked |
+| `looked_on` | Day of the last answer |
+| `newest_day` | Newest day in our table |
 
 ## `checks/optical_depth_two_sources.csv`
 

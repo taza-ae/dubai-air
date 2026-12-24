@@ -1,10 +1,10 @@
 a,b,compared,from,to,months,mean_a,mean_b,correlation,rank_correlation,correlation_without_season
 modelled aod,satellite-era aod,monthly mean optical depth,2001-01,2019-12,228,0.346,0.411,0.906,0.927,0.547
 forecast aod,satellite-era aod,monthly mean optical depth,2022-09,2026-08,48,0.374,0.477,0.964,0.93,0.862
-airport dust days,satellite-era aod hazy days,days a month,2001-01,2025-07,292,13.185,9.322,0.694,0.691,0.222
-airport low-visibility dust days,satellite-era aod hazy days,days a month,2001-01,2025-07,292,3.928,9.322,0.633,0.66,0.269
+airport dust days,satellite-era aod hazy days,days a month,2001-01,2026-08,294,13.48,9.48,0.716,0.712,0.274
+airport low-visibility dust days,satellite-era aod hazy days,days a month,2001-01,2026-08,294,3.905,9.48,0.62,0.652,0.267
 airport dust days,modelled dust,days a month against ug/m3,1983-01,2019-12,439,11.401,198.639,0.599,0.617,0.197
-airport low-visibility dust days,forecast pm10,days a month against ug/m3,2022-09,2025-07,33,2.364,104.648,0.704,0.629,-0.126
+airport low-visibility dust days,forecast pm10,days a month against ug/m3,2022-09,2026-10,48,2.458,105.987,0.648,0.588,0.001
 forecast pm10,satellite-era aod,ug/m3 against optical depth,2022-09,2026-08,48,105.863,0.477,0.85,0.824,0.224
 forecast pm2.5,ground monitor pm2.5,"ug/m3, monthly mean",2023-04,2026-03,32,36.31,40.805,0.772,0.728,0.4
 modelled pm2.5,ground monitor pm2.5,"ug/m3, monthly mean",2018-08,2019-12,13,70.55,46.083,0.667,0.566,0.325

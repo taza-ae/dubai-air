@@ -36,7 +36,16 @@ MASS_CEILING_KG_M3 = 5e-6   # 5,000 micrograms per cubic metre as a monthly mean
 # Those months stay in the tables with a flag and are left out of means, seasons and comparisons.
 MONITOR_SUSPECT = ("2022-04-01", "2022-12-31")
 MONITOR_DAY_HOURS = 18
-NORMAL_PERIODS = {"modelled": (1991, 2019), "aod": (2001, 2025), "airport": (1993, 2024), "forecast": (2023, 2025)}
+# Since 2013 the airport's half-hourly METARs rarely mention light dust; the three-hourly SYNOP reports do. From
+# 25 August 2021 to 27 June 2022 the archive has no SYNOP reports, so dust is undercounted there. From 2013 a month
+# or a year enters a yearly value, a season or a comparison only when enough of its days have both kinds.
+SYNOPTIC_NEEDED_FROM = 2013
+SYNOPTIC_DAY_REPORTS = 4      # of the usual eight
+SYNOPTIC_YEAR_DAYS = 300
+SYNOPTIC_MONTH_SHARE = 0.8
+# CERES SYN1deg moved from MODIS on Terra and Aqua to VIIRS on NOAA-20 in April 2022: no trend may cross that line.
+AOD_INPUT_CHANGE = (2022, 4)
+NORMAL_PERIODS = {"modelled": (1991, 2019), "aod": (2001, 2025), "airport": (1993, 2025), "forecast": (2023, 2025)}
 
 
 def rank_corr(a, b):
@@ -162,6 +171,7 @@ def airport(src):
     d = pd.read_csv(os.path.join(src, "airport_daily.csv"), parse_dates=["date"])
     d["year"], d["month"] = d["date"].dt.year, d["date"].dt.month
     d["full"] = d["hours"] >= FULL_DAY_HOURS
+    d["synoptic"] = d["synoptic_hours"] >= SYNOPTIC_DAY_REPORTS
     d["dust_day"] = d["dust_hours"] >= 1
     d["dust_low_vis_day"] = d["dust_hours_vis_le_5km"] >= 1
     d["dust_storm_day"] = d["dust_hours_vis_le_1km"] >= 1
@@ -169,11 +179,17 @@ def airport(src):
     d["low_vis_day"] = d["hours_vis_le_5km"] >= 3
     m = d.groupby(["year", "month"]).agg(
         days_reported=("hours", "size"), days_well_observed=("full", "sum"),
+        days_with_synoptic_reports=("synoptic", "sum"),
         dust_days=("dust_day", "sum"), dust_low_visibility_days=("dust_low_vis_day", "sum"),
         dust_storm_days=("dust_storm_day", "sum"), haze_only_days=("haze_day", "sum"),
         low_visibility_days=("low_vis_day", "sum"),
         median_visibility_km=("median_vis_m", lambda s: s.median() / 1000)).reset_index()
     m["days_in_month"] = [calendar.monthrange(y, mo)[1] for y, mo in zip(m["year"], m["month"])]
+    enough = m["days_in_month"] * SYNOPTIC_MONTH_SHARE
+    whole = (m["days_reported"] == m["days_in_month"]) & (
+        (m["year"] < SYNOPTIC_NEEDED_FROM)
+        | ((m["days_with_synoptic_reports"] >= enough) & (m["days_well_observed"] >= enough)))
+    m["complete"] = np.where(whole, "yes", "no")
     return d, m
 
 
@@ -230,12 +246,16 @@ def main():
                                    aod_hazy_days=("aod", lambda s: int((s >= AOD_HAZY).sum())),
                                    aod_very_hazy_days=("aod", lambda s: int((s >= AOD_VERY_HAZY).sum()))).reset_index()
     ya = ya[ya["n"] >= FULL_YEAR_DAYS].drop(columns="n")
-    yp = air_d.groupby("year").agg(n=("full", "sum"), airport_dust_days=("dust_day", "sum"),
+    yp = air_d.groupby("year").agg(n=("full", "sum"), airport_days_with_synoptic_reports=("synoptic", "sum"),
+                                   airport_dust_days=("dust_day", "sum"),
                                    airport_dust_low_visibility_days=("dust_low_vis_day", "sum"),
                                    airport_dust_storm_days=("dust_storm_day", "sum"),
                                    airport_haze_only_days=("haze_day", "sum")).reset_index()
     yp = yp.rename(columns={"n": "airport_days_well_observed"})
     yp = yp[air_d.groupby("year")["hours"].size().values >= FULL_YEAR_DAYS]
+    short = (yp["year"] >= SYNOPTIC_NEEDED_FROM) & (yp["airport_days_with_synoptic_reports"] < SYNOPTIC_YEAR_DAYS)
+    counts = [c for c in yp.columns if c.startswith("airport_dust") or c == "airport_haze_only_days"]
+    yp[counts] = yp[counts].astype("float").mask(short)      # an undercount is left empty, not printed as a low value
     yf = fc_d.groupby("year").agg(n=("pm10", "size"), forecast_pm10=("pm10", "mean"), forecast_pm2_5=("pm2_5", "mean"),
                                   forecast_days_pm10_over_150=("pm10", lambda s: int((s > PM10_UAE_24H).sum())),
                                   forecast_days_pm10_over_45=("pm10", lambda s: int((s > PM10_WHO_24H).sum()))
@@ -250,6 +270,10 @@ def main():
     ym = ym[ym["monitor_days"] >= 300]        # most of the year, every season present
     by_year = years.merge(y_mod, "left").merge(ya, "left").merge(yp, "left").merge(yf, "left").merge(ym, "left")
     by_year = settle(by_year)
+    change = AOD_INPUT_CHANGE[0]
+    by_year["aod_input"] = ["" if pd.isna(v) else "MODIS" if y < change else "VIIRS" if y > change else "both"
+                            for y, v in zip(by_year["year"], by_year["aod_mean"])]
+    by_year.insert(by_year.columns.get_loc("aod_mean"), "aod_input", by_year.pop("aod_input"))
     for c in by_year.columns:
         if c.endswith("_days") or "_days_" in c:
             by_year[c] = by_year[c].astype("Int64")
@@ -260,8 +284,10 @@ def main():
     def normal(m, key, cols):
         a0, a1 = NORMAL_PERIODS[key]
         s = m[(m["year"] >= a0) & (m["year"] <= a1)]
-        if "days_in_month" in s:
-            s = s[s[[c for c in ("days", "days_reported") if c in s][0]] == s["days_in_month"]]
+        if "complete" in s:
+            s = s[s["complete"] == "yes"]
+        elif "days_in_month" in s:
+            s = s[s["days"] == s["days_in_month"]]
         return s.groupby("month")[cols].mean()
     se = pd.concat([
         normal(mod, "modelled", ["dust", "pm25", "aod"]).add_prefix("modelled_"),
@@ -286,12 +312,12 @@ def main():
     trend("modelled_pm25", "modelled", "ug/m3", by_year, "modelled_pm25", 1980, 2019)
     trend("modelled_aod", "modelled", "optical depth", by_year, "modelled_aod", 1980, 2019)
     trend("modelled_dust", "modelled", "ug/m3", by_year, "modelled_dust", 2001, 2019)
-    last_aod = int(ya["year"].max())
+    last_aod = AOD_INPUT_CHANGE[0] - 1        # the last year on the same satellite input
     trend("aod_mean", "aod", "optical depth", by_year, "aod_mean", 2001, last_aod)
     trend("aod_hazy_days", "aod", "days a year", by_year, "aod_hazy_days", 2001, last_aod)
     trend("aod_hazy_days", "aod", "days a year", by_year, "aod_hazy_days", 2001, 2012)
     trend("aod_hazy_days", "aod", "days a year", by_year, "aod_hazy_days", 2012, last_aod)
-    last_air = int(yp["year"].max())
+    last_air = int(yp.dropna(subset=["airport_dust_days"])["year"].max())
     for col in ("airport_dust_days", "airport_dust_low_visibility_days"):
         trend(col, "airport", "days a year", by_year, col, 1993, last_air)
         trend(col, "airport", "days a year", by_year, col, 1993, 2008)
@@ -320,7 +346,7 @@ def main():
                 "mean_a": j["a"].mean(), "mean_b": j["b"].mean(),
                 "correlation": j["a"].corr(j["b"]), "rank_correlation": rank_corr(j["a"], j["b"]),
                 "correlation_without_season": anom["a"].corr(anom["b"])}
-    full_air = air_m[air_m["days_reported"] == air_m["days_in_month"]]
+    full_air = air_m[air_m["complete"] == "yes"]
     full_fc_m = fc_m[fc_m["days"] == fc_m["days_in_month"]]
     full_aod_m = aod_m[aod_m["days"] == aod_m["days_in_month"]]
     k = ["year", "month"]
@@ -343,8 +369,9 @@ def main():
           {"mean_a": 3, "mean_b": 3, "correlation": 3, "rank_correlation": 3, "correlation_without_season": 3})
 
     # the same days seen two ways: airport dust report against forecast PM10 and against optical depth
-    j = air_d[["date", "dust_day", "dust_low_vis_day"]].merge(fc_d[["date", "pm10"]], on="date")
-    j2 = air_d[["date", "dust_day", "dust_low_vis_day"]].merge(aod_d[["date", "aod"]], on="date")
+    seen = air_d[(air_d["year"] < SYNOPTIC_NEEDED_FROM) | (air_d["synoptic"] & air_d["full"])]
+    j = seen[["date", "dust_day", "dust_low_vis_day"]].merge(fc_d[["date", "pm10"]], on="date")
+    j2 = seen[["date", "dust_day", "dust_low_vis_day"]].merge(aod_d[["date", "aod"]], on="date")
     day_rows = []
     for label, frame, col in (("forecast pm10 (ug/m3)", j, "pm10"), ("aerosol optical depth", j2, "aod")):
         for flag, name in (("dust_day", "airport reported dust"), ("dust_low_vis_day", "airport reported dust with visibility 5 km or less")):
@@ -385,6 +412,7 @@ def main():
         fc_d.groupby("year").size().rename("forecast_days"),
         air_d.groupby("year")["hours"].size().rename("airport_days_reported"),
         air_d.groupby("year")["full"].sum().rename("airport_days_well_observed"),
+        air_d.groupby("year")["synoptic"].sum().rename("airport_days_with_synoptic_reports"),
         mod.groupby("year").size().rename("modelled_months"),
         ok.groupby("year").size().rename("monitor_days_ok"),
     ], axis=1).reset_index().rename(columns={"index": "year"}).sort_values("year")
@@ -400,6 +428,7 @@ def main():
                        "low_visibility_m": VIS_LOW_M, "dust_storm_visibility_m": VIS_STORM_M,
                        "well_observed_day_hours": FULL_DAY_HOURS},
         "monitor_suspect_period": list(MONITOR_SUSPECT),
+        "aod_input_change": "%d-%02d" % AOD_INPUT_CHANGE,
         "normal_periods": {k_: list(v) for k_, v in NORMAL_PERIODS.items()},
         "local_day_utc_offset_hours": LOCAL_OFFSET_HOURS,
         "coverage": {
