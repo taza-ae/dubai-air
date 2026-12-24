@@ -154,7 +154,7 @@ stations. We found no open file of those readings with terms that allow reuse. I
   title        = {Dubai air: dust, haze and fine particles by month},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-air}},
-  note         = {Version 1.0.0. Contains modified Copernicus Atmosphere Monitoring Service information}
+  note         = {Version 1.0.1. Contains modified Copernicus Atmosphere Monitoring Service information}
 }
 ```
 
