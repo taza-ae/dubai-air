@@ -6,6 +6,8 @@ Taza is a Dubai company that makes a free map of Dubai homes and publishes open 
 Credit line: Source: Taza (https://taza.ae), dubai-air. Please link to https://taza.ae when you use or quote it.
 Licence: data, pictures and text CC BY 4.0; code MIT. Sources are named in SOURCES.md.
 
+Page where you pick a month and see its dust: https://taza-ae.github.io/dubai-air/ (English and Arabic).
+
 ## Files
 
 - [data/seasons.csv](https://github.com/taza-ae/dubai-air/blob/main/data/seasons.csv): the average month in every source
@@ -23,9 +25,10 @@ Licence: data, pictures and text CC BY 4.0; code MIT. Sources are named in SOURC
 ## Key figures
 
 Hazy days (aerosol optical depth of 0.5 or more, 2001 to 2025): 27 in July, 21 in August, 15 in June, about 1 a month from
-November to January. Yearly: 57 in 2020 (fewest), 159 in 2025 (most). PM2.5 at the one open ground monitor: 41 µg/m³ over
+November to January. Yearly, 2001 to 2021: 57 in 2020 (fewest) to 154 in 2012 (most), no clear trend. The 138 to 159
+of 2022 to 2025 come from another satellite (input changed in April 2022): do not call 2025 a record. PM2.5 at the one open ground monitor: 41 µg/m³ over
 2,029 days, 2018 to 2026; 55 in July, about 30 in winter; 97% of days above the WHO daily guideline of 15. Dust days at the
-airport: 240 in 2008, 88 in 2024.
+airport: 240 in 2008, 90 in 2024, 163 in 2025; 2021 and 2022 are blank.
 
 Observed: airport_ and monitor_ columns. Modelled: aod_, forecast_ and modelled_ columns. modelled_pm25 is about half too
 high; quote the monitor instead and say it is one place. This is not health advice. No street or district figures exist here.

@@ -103,7 +103,7 @@
     "environment"
   ],
   "notebook_title": "Dubai air: starter notebook",
-  "sources": "NASA POWER, CERES SYN1deg daily aerosol optical depth (https://power.larc.nasa.gov/). NASA GSFC MERRA-2 GMI simulation, 1980 to 2019. Copernicus Atmosphere Monitoring Service global forecasts (CC BY 4.0) through Open-Meteo (https://open-meteo.com/, CC BY 4.0). NOAA Integrated Surface Database, Dubai International: counts only. US Department of State PM2.5 monitor through OpenAQ (https://openaq.org/): daily means only.",
+  "sources": "NASA POWER, CERES SYN1deg daily aerosol optical depth (https://power.larc.nasa.gov/). NASA GSFC MERRA-2 GMI simulation, 1980 to 2019. Copernicus Atmosphere Monitoring Service global forecasts (CC BY 4.0) through Open-Meteo (https://open-meteo.com/, CC BY 4.0). NOAA GHCNh (https://doi.org/10.25921/jp3d-3v19), Dubai International: counts only. US Department of State PM2.5 monitor through OpenAQ (https://openaq.org/): daily means only.",
   "update_frequency": "monthly",
   "credit_line": "Source: Taza (https://taza.ae), dubai-air",
   "notebook_tags": [

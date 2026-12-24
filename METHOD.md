@@ -5,8 +5,8 @@
 | Column prefix | What it is | What a value covers |
 |---|---|---|
 | `modelled_` | MERRA-2 GMI, a NASA simulation of the atmosphere driven by past weather. Its aerosols are **not** corrected with observations | mean of four cells of 0.5° × 0.625° around Dubai |
-| `aod_` | Aerosol optical depth at 550 nm of CERES SYN1deg, read through NASA POWER: a model fed with MODIS satellite data | the 1° cell that holds 25.2 N, 55.3 E |
-| `airport_` | Hourly weather reports of Dubai International (NOAA ISD station 41194099999) | the airport |
+| `aod_` | Aerosol optical depth at 550 nm of CERES SYN1deg, read through NASA POWER: a model fed with satellite data, MODIS to April 2022 and VIIRS after | the 1° cell that holds 25.2 N, 55.3 E |
+| `airport_` | Hourly weather reports of Dubai International (NOAA GHCNh, station AEI0000OMDB) | the airport |
 | `forecast_` | Copernicus CAMS global forecasts, the newest run for each hour, read through Open-Meteo's open bucket | mean of four 0.4° cells, 24.8 to 25.2 N, 55.2 to 55.6 E |
 | `monitor_` | Hourly PM2.5 of the US Department of State monitor in Dubai, read from the OpenAQ archive (location 9339) | one spot, 25.258 N, 55.309 E |
 
@@ -42,7 +42,30 @@ for PM2.5. The 0.5 line for haze is our choice; `data/threshold_sensitivity.csv`
 - **Monitor.** From April to December 2022 it reads two to five times its usual level, also on days when the airport saw
   9 km and more. These days are flagged `suspect`. Hours below 0 or above 1,000 µg/m³ are dropped. Days with fewer
   than 18 hours are flagged `short day`. Only `ok` days enter any mean.
-- **Airport.** Two reports in one clock hour count once, so half-hourly years do not count double.
+- **Airport.** Two reports in one clock hour count once, so half-hourly years do not count double. The archive also
+  turns the forecast at the end of a report ("becoming 4000 m, blowing dust") into present weather; we leave it out.
+
+## The airport archive changed in version 1.1.0
+
+NOAA stopped updating the open files of its Integrated Surface Database for this station on 25 August 2025. The same
+reports continue in its successor, GHCNh, so the whole series from 1983 now comes from there. The two were compared on
+15,567 common days: the yearly number of dust days is the same in 41 of 43 years, 105 against 103 in 2021 and 90 against
+88 in 2024. Most differences come from reports the new archive has and the old one lacked.
+
+**Three-hourly reports.** Dubai International sends aviation reports every half hour and weather-service reports
+(SYNOP) every three hours. Since 2013 light dust is noted almost only in the second kind. A year or a month therefore
+counts dust days only if it has enough of them: 300 days in the year, four fifths of the month, each with at least four.
+2021 (233 days) and 2022 (187 days) do not, and stay blank.
+
+## The satellite input changed in April 2022
+
+`aod_` values come from CERES SYN1deg. NASA's
+[notice of 23 September 2025](https://www.earthdata.nasa.gov/data/alerts-outages/ceres-edition-4b-level-3-syn1-deg-data-product-released)
+(read on 24 December 2026) says the product switches from Terra and Aqua to NOAA-20 from April 2022, and that aerosol
+comes from the MODIS or VIIRS imagers and a transport model. The mean number of hazy days a year goes from 105 in 2001 to
+2021 to 149 in 2022 to 2025, while dust days at the airport do not rise. We treat the two periods as different records:
+`aod_input` in `data/by_year.csv` names the sensor, and trends in optical depth stop in 2021. NASA POWER does not say
+which edition of the product it serves, so this is the likely cause of the jump, not a proven one.
 
 ## Trends
 
@@ -79,5 +102,7 @@ python scripts/fetch_station.py
 python scripts/fetch_merra2_gmi.py   # slow: about an hour, and it never changes
 ```
 
-A workflow runs the first four each month and commits only when a number changed. Pictures use the Geist typeface (SIL
+A workflow runs the first four each month. A finished day is replaced only by one that rests on at least as many
+reports, and the run stops if any finished day would lose some. `checks/last_checked.csv` keeps the date of the last answer
+of each source. Pictures use the Geist typeface (SIL
 Open Font Licence); without it the script falls back to DejaVu Sans.

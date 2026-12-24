@@ -13,6 +13,7 @@ Three of the five are models; only the airport reports and the PM2.5 monitor are
 against the monitor, and the results are printed below.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+**[Pick a month and see its dust](https://taza-ae.github.io/dubai-air/)** ·
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts, method and checks) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/dubai-air)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/dubai-air)<!--/kaggle-->
 
@@ -38,6 +39,7 @@ Synced from GitHub release [{{REF}}]({{RELEASE_URL}}); what changed in each rele
 | `modelled_monthly.csv`, `modelled_monthly_by_cell.csv` | NASA simulation, 1980 to 2019 |
 | `threshold_sensitivity.csv` | Day counts at other thresholds |
 | `forecast_against_monitor.csv`, `sources_compared.csv`, `same_days.csv`, `optical_depth_two_sources.csv`, `coverage.csv`, `source_defects.csv` | The checks |
+| `last_checked.csv` | When each live source was last asked, and its newest day |
 | `METHOD.md`, `SOURCES.md`, `FACTS.md`, `GAPS.md` | Method and tests, sources and terms, ten facts, what is not known |
 
 ## Load it
@@ -71,7 +73,8 @@ is 0.5 or more. Trends use the Theil-Sen slope and the Mann-Kendall test. The fi
 
 ## Limits
 
-One monitor is not a city; its readings from April to December 2022 are faulty and flagged. The forecast model reads about
+Do not compare haze before and after April 2022: the satellite behind it changed (see `aod_input` in `by_year.csv`). Dust
+counts at the airport are blank for 2021 and 2022, when part of the reports is missing. One monitor is not a city; its readings from April to December 2022 are faulty and flagged. The forecast model reads about
 12% below the monitor for PM2.5; the NASA simulation reads about half too high. Optical depth counts dust in the whole
 column of air, not at street level. Nothing here describes a street or a district. This is not health advice.
 
@@ -101,13 +104,12 @@ https://taza.ae, and say whether the figure is observed or modelled.
 
 <div dir="rtl" lang="ar">
 
-شهر يوليو هو الأكثر ضبابية بالغبار في دبي: 27 يوماً من أصل 31 في المتوسط، مقابل نحو يوم واحد شهرياً من نوفمبر إلى يناير.
-وبلغ متوسط الجسيمات الدقيقة (PM2.5) في محطة القياس الأرضية المفتوحة الوحيدة 41 ميكروغراماً في المتر المكعب خلال 2,029
-يوماً بين 2018 و2026. تجمع البيانات خمسة مصادر مفتوحة، ثلاثة منها نماذج حسابية وليست قياسات مباشرة.
+يوليو هو أكثر شهور السنة غباراً وضباباً غبارياً في دبي: 27 يوماً من أصل 31 يوماً في المتوسط تكون فيها السماء مغبرة، مقابل نحو
+يوم واحد في الشهر من نوفمبر إلى يناير. وبلغ متوسط الجسيمات الدقيقة (PM2.5) في محطة القياس الأرضية الوحيدة ذات البيانات
+المفتوحة 41 ميكروغراماً في المتر المكعب خلال 2,029 يوماً بين عامي 2018 و2026. تجمع هذه البيانات خمسة مصادر مفتوحة، ثلاثة منها
+نماذج حاسوبية وليست قياسات مباشرة.
 
 </div>
-
-*Arabic summary not checked by a native speaker.*
 
 ## About Taza
 

@@ -14,7 +14,7 @@ They are derived from open sources, whose own terms are kept:
 
 - **CAMS global forecasts**, Copernicus Atmosphere Monitoring Service, CC BY 4.0, read through **Open-Meteo**, CC BY 4.0.
 - **NASA POWER** and **NASA MERRA-2 GMI**, open data of NASA.
-- **NOAA Integrated Surface Database**, open to the public. Only our counts are here, no raw record.
+- **NOAA GHCNh**, hourly reports of Dubai International. Only our counts are here, no raw record.
 - **PM2.5 monitor of the US Department of State** through OpenAQ. Only daily means are here.
 
 The full wording is in [`SOURCES.md`](SOURCES.md). Changes made: cut to Dubai, averaged, counted against thresholds,

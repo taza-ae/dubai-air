@@ -13,7 +13,7 @@ import glob
 import matplotlib.pyplot as plt
 import pandas as pd
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-air/v1.0.1/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-air/v1.1.0/"
 CREDIT = "Source: Taza (https://taza.ae), dubai-air"
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "figure.figsize": (11, 5)})
 
@@ -37,7 +37,8 @@ def done(fig, title, ylabel=None):
 # %% [markdown]
 # ## The haze season
 #
-# A day is hazy when its aerosol optical depth is 0.5 or more. This source is a model fed with satellite data.
+# A day is hazy when its aerosol optical depth is 0.5 or more. This source is a model fed with satellite data. In April 2022
+# its satellite changed, so years before and after the blue line are not comparable.
 
 # %%
 s = pd.read_csv(path("seasons.csv"))
@@ -55,6 +56,8 @@ fig, ax = plt.subplots(figsize=(12, 5))
 im = ax.imshow(g, cmap="YlOrBr", aspect="auto", vmin=0, vmax=31)
 ax.set_yticks(range(12), names)
 ax.set_xticks(range(0, g.shape[1], 3), g.columns[::3])
+new = list(g.columns).index(2022) + 0.25  # April 2022: another satellite, do not compare across the line
+ax.axvline(new - 0.5, color="#257de0", lw=2)
 fig.colorbar(im, label="hazy days")
 done(fig, "Hazy days by month and year")
 
@@ -76,6 +79,8 @@ done(fig, "PM2.5 on the same days", "forecast model, µg/m³")
 
 # %% [markdown]
 # ## Dust days at the airport
+#
+# 2021 and 2022 are blank: the three-hourly reports that carry light dust are missing for ten months.
 
 # %%
 y = pd.read_csv(path("by_year.csv")).dropna(subset=["airport_dust_days"]).query("year >= 1993")
