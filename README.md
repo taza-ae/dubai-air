@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.jpg" alt="Dubai air by Taza: an octopus in a white headband wipes golden desert dust off a large window with a white cloth, opening a clear arc of blue sky." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-air&utm_content=readme-cover"><img src="img/cover.jpg" alt="Dubai air by Taza: an octopus in a white headband wipes golden desert dust off a large window with a white cloth, opening a clear arc of blue sky." width="100%"></a>
 </p>
 
 # Dubai air: dust season, haze and air quality data
@@ -16,7 +16,7 @@ reports since 1983, a ground monitor since 2018, a forecast model since 2022 and
 City level only.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-**[Pick a month and see its dust](https://taza-ae.github.io/dubai-air/)** · **[Open the map of Dubai homes](https://taza.ae/)** ·
+**[Pick a month and see its dust](https://taza-ae.github.io/dubai-air/)** · **[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-air&utm_content=readme)** ·
 [Seasons](data/seasons.csv) · [By year](data/by_year.csv) · [Daily haze](data/aod_daily.csv) · [Method](METHOD.md) · [Sources](SOURCES.md) · [How to credit](#how-to-credit)
 
 > **Read this first.** Three of the five sources are models, not instruments. Only the airport reports and the single
@@ -217,6 +217,6 @@ Details in [`LICENSE.md`](LICENSE.md). None of the source organisations has revi
   from satellite data
 - [Dubai night lights](https://github.com/taza-ae/dubai-night-lights): how bright the city is at night, year by
   year since 1992, from two satellite records
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-air&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-Choosing where to live? Open the [map of Dubai homes](https://taza.ae/) to see what they sell and rent for.
+Choosing where to live? Open the [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-air&utm_content=readme) to see what they sell and rent for.
