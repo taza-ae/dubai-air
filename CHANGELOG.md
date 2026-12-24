@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+No change to the method. The daily and monthly CAMS forecast tables carry the update made after 1.1.0. The release is archived on Zenodo, so
+that this work can be cited by DOI.
+
 ## 1.1.0
 
 - The monthly update no longer damages finished days. On 6 January it would have rewritten 1 January of the year before
