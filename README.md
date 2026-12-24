@@ -194,9 +194,14 @@ Details in [`LICENSE.md`](LICENSE.md). None of the source organisations has revi
 
 ## More open data from Taza
 
-- [dubai-climate](https://github.com/taza-ae/dubai-climate): Dubai climate as felt at home, month by month since 1940: balcony evenings, hot nights, sea temperature.
-- [dubai-from-space](https://github.com/taza-ae/dubai-from-space): green area every year since 1984 and built-up surface since 1975.
-- [dubai-coastline](https://github.com/taza-ae/dubai-coastline): Dubai's shoreline every year since 1984 and the land each island added.
-- All of Taza's open data and tools: [github.com/taza-ae](https://github.com/taza-ae).
+- [Dubai climate at home](https://github.com/taza-ae/dubai-climate): balcony evenings, hot nights and humidity by
+  month since 1940
+- [Dubai sunlight](https://github.com/taza-ae/dubai-sunlight): hours and strength of sun on each side of a home,
+  month by month
+- [Dubai from space](https://github.com/taza-ae/dubai-from-space): green and built-up area of the city by year,
+  from satellite data
+- [Dubai night lights](https://github.com/taza-ae/dubai-night-lights): how bright the city is at night, year by
+  year since 1992, from two satellite records
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Choosing where to live? Open the [map of Dubai homes](https://taza.ae/) to see what they sell and rent for.
