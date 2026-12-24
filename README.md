@@ -192,6 +192,11 @@ modelled. Short facts are in [`FACTS.md`](FACTS.md), a summary in [`llms.txt`](l
 
 Details in [`LICENSE.md`](LICENSE.md). None of the source organisations has reviewed or endorsed this work.
 
+## Also on
+
+[Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-air) ·
+[Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-air)
+
 ## More open data from Taza
 
 - [Dubai climate at home](https://github.com/taza-ae/dubai-climate): balcony evenings, hot nights and humidity by
