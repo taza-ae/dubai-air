@@ -11,6 +11,7 @@ authors:
 version: "1.1.1"
 url: "https://taza.ae/"
 repository-code: "https://github.com/taza-ae/dubai-air"
+doi: "10.5281/zenodo.25604590"
 license: CC-BY-4.0
 keywords:
   - Dubai

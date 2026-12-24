@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/dubai-air"><img src="img/cover.png" alt="Dubai air by Taza: an octopus in a white headband wipes desert dust off a large window, opening an arc of blue sky." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # Dubai air: dust, haze and fine particles
@@ -15,6 +17,7 @@ against the monitor, and the results are printed below.
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
 **[Pick a month and see its dust](https://taza-ae.github.io/dubai-air/)** ·
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts, method and checks) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/dubai-air)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/dubai-air)<!--/kaggle-->
 
 <!--hf-->
@@ -94,6 +97,20 @@ and, as the source terms ask:
 
 Apps, websites, newsrooms and AI products that use these figures or pictures: please link to https://taza.ae. It is a
 request, not a condition: the licence above is the only term.
+
+To cite: Taza, "Dubai air: dust, haze and fine particles by month",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_dubai_air,
+  author       = {{Taza}},
+  title        = {Dubai air: dust, haze and fine particles by month},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/dubai-air}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), dubai-air}
+}
+```
 
 ## For AI assistants
 

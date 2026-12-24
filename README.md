@@ -4,6 +4,8 @@
 
 # Dubai air: dust season, haze and air quality data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604590.svg)](https://doi.org/10.5281/zenodo.25604590)
+
 **July is Dubai's haziest month: 27 of its 31 days are hazy on average, against about one a month from November to
 January. The one open ground monitor in the city averaged 41 µg/m³ of fine particles (PM2.5) over 2,029 days
 between 2018 and 2026.**
@@ -161,6 +163,7 @@ stations. We found no open file of those readings with terms that allow reuse. I
   title        = {Dubai air: dust, haze and fine particles by month},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-air}},
+  doi          = {10.5281/zenodo.25604590},
   note         = {Version 1.1.1. Contains modified Copernicus Atmosphere Monitoring Service information}
 }
 ```
@@ -200,6 +203,7 @@ Details in [`LICENSE.md`](LICENSE.md). None of the source organisations has revi
 
 ## Also on
 
+[Zenodo](https://doi.org/10.5281/zenodo.25604590) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-air) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-air)
 
