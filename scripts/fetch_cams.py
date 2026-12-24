@@ -85,7 +85,9 @@ def main():
     for col, f in frames.items():
         new = f if new is None else new.merge(f, on=["time", "cell"], how="outer")
     if old is not None:
-        new = pd.concat([old, new]).drop_duplicates(["time", "cell"], keep="last")
+        # a newer value wins; an hour that one variable is missing in the new files keeps its old value
+        new = new.set_index(["time", "cell"]).combine_first(old.set_index(["time", "cell"])).reset_index()
+        new = new[["time", "cell"] + list(VARS.values())]
     new = new[new["time"] < pd.Timestamp.now(tz="UTC").tz_localize(None).floor("D")]   # no forecast hours
     new = new.sort_values(["time", "cell"])
     for col, digits in (("pm10", 1), ("pm2_5", 1), ("dust", 1), ("aod", 3)):

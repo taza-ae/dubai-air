@@ -22,6 +22,8 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from topup import merge_days
+
 LOCATION = 9339
 BUCKET = "https://openaq-data-archive.s3.amazonaws.com/"
 PREFIX = f"records/csv.gz/locationid={LOCATION}/"
@@ -68,19 +70,19 @@ def one_day(key, cache):
     return hours
 
 
-def main():
+def main(argv=None, today=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default="cache/monitor")
     ap.add_argument("--out", default="source")
     ap.add_argument("--recent", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     os.makedirs(a.cache, exist_ok=True)
     out = os.path.join(a.out, "monitor_daily.csv")
-    rows = {}
-    year = dt.date.today().year
+    old = {}
+    year = (today or dt.date.today()).year
     if a.recent and os.path.exists(out):
         with open(out, newline="") as f:
-            rows = {r["date"]: r for r in csv.DictReader(f)}
+            old = {r["date"]: r for r in csv.DictReader(f)}
         keys = list_keys(PREFIX + f"year={year - 1}/") + list_keys(PREFIX + f"year={year}/")
     else:
         keys = list_keys(PREFIX)
@@ -92,8 +94,9 @@ def main():
     days = {}
     for h, v in hours.items():
         days.setdefault(h[:10], []).append(v)
-    for d, v in days.items():
-        rows[d] = {"date": d, "hours": str(len(v)), "pm25": f"{sum(v) / len(v):.1f}", "pm25_peak_hour": f"{max(v):.0f}"}
+    new = {d: {"date": d, "hours": str(len(v)), "pm25": f"{sum(v) / len(v):.1f}", "pm25_peak_hour": f"{max(v):.0f}"}
+           for d, v in days.items()}
+    rows = merge_days(old, new)
     buf = io.StringIO()
     w = csv.DictWriter(buf, ["date", "hours", "pm25", "pm25_peak_hour"], lineterminator="\n")
     w.writeheader()

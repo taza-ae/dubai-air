@@ -47,6 +47,8 @@ def main():
         rows.append(f"{d.isoformat()},{float(v):.2f}")
     out = os.path.join(a.out, "power_aod_daily.csv")
     new = "\n".join(rows) + "\n"
+    if os.path.exists(out) and len(rows) < len(open(out).read().splitlines()):
+        raise SystemExit(f"POWER sent {len(rows) - 1} days, fewer than are already here: table left as it was")
     if os.path.exists(out) and open(out).read() == new:
         print("no change", file=sys.stderr)
         return

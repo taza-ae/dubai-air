@@ -1,4 +1,5 @@
-# Monthly: tops up the four live sources, rebuilds the tables, commits only when a number changed.
+# Monthly: tops up the four live sources, rebuilds the tables, notes in checks/last_checked.csv how far each source
+# reached, and commits. One silent source does not stop the others: its table stays as it was and the run ends red.
 # Pictures in img/ and the texts are redone by hand once a year (fonts differ on the runner).
 name: Monthly update
 
@@ -24,20 +25,40 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet -r requirements.txt
-      - run: python scripts/fetch_power.py --out source
-      - run: python scripts/fetch_cams.py --out source --last 8
-      - run: python scripts/fetch_monitor.py --out source --recent
-      - run: python scripts/fetch_station.py --out source --recent
+      - id: power
+        continue-on-error: true
+        run: python scripts/fetch_power.py --out source
+      - id: cams
+        continue-on-error: true
+        run: python scripts/fetch_cams.py --out source --last 8
+      - id: monitor
+        continue-on-error: true
+        run: python scripts/fetch_monitor.py --out source --recent
+      - id: station
+        continue-on-error: true
+        run: python scripts/fetch_station.py --out source --recent
       - run: python scripts/build.py --source source --out .
-      - run: python -m unittest discover -s tests
-      - name: Commit if anything changed
+      - name: No finished day may lose reports
         run: |
-          if [ -n "$(git status --porcelain data checks source)" ]; then
-            git config user.name "Taza"
-            git config user.email "info@taza.ae"
-            git add data checks source
-            git commit -m "Monthly update"
-            git push
-          else
-            echo "Nothing new."
-          fi
+          silent=""
+          [ "${{ steps.power.outcome }}" = "success" ] || silent="$silent,power"
+          [ "${{ steps.cams.outcome }}" = "success" ] || silent="$silent,cams"
+          [ "${{ steps.monitor.outcome }}" = "success" ] || silent="$silent,monitor"
+          [ "${{ steps.station.outcome }}" = "success" ] || silent="$silent,station"
+          python scripts/after_update.py --silent "$silent"
+      - name: Refresh the page
+        run: python scripts/page_data.py
+      - run: python -m unittest discover -s tests
+      - name: Commit
+        run: |
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git add data checks source docs
+          git diff --cached --quiet && echo "Nothing new." && exit 0
+          git commit -m "Monthly update"
+          git push
+      - name: Say which source did not answer
+        if: contains(steps.*.outcome, 'failure')
+        run: |
+          echo "power ${{ steps.power.outcome }}, cams ${{ steps.cams.outcome }}, monitor ${{ steps.monitor.outcome }}, station ${{ steps.station.outcome }}"
+          exit 1
