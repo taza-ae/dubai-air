@@ -16,3 +16,5 @@ jobs:
         run: |
           python scripts/build.py --source source --out .
           python -m unittest discover -s tests
+      - name: The rebuilt tables equal the published ones
+        run: git diff --exit-code --stat -- data checks
