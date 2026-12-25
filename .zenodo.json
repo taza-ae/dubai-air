@@ -1,7 +1,7 @@
 {
   "title": "Dubai air: dust, haze and fine particles by month",
   "upload_type": "dataset",
-  "description": "<p>Dust, haze and fine particles over Dubai at city level, from five open sources kept side by side: daily aerosol optical depth since 2001 (CERES SYN1deg through NASA POWER), dust and visibility reports of Dubai International since 1983 (NOAA), PM2.5 of one ground monitor from 2018 to 2026 (US Department of State through OpenAQ), the Copernicus CAMS forecast model since August 2022, and a NASA simulation from 1980 to 2019. Hazy and dusty days by month, the average year, trends with a significance test, and tests of the models against the ground monitor.</p><p>Made by <a href=\"https://taza.ae/\">Taza</a>, a free map of Dubai homes. Code and updates: <a href=\"https://github.com/taza-ae/dubai-air\">https://github.com/taza-ae/dubai-air</a>.</p>",
+  "description": "<p>Dust, haze and fine particles over Dubai at city level, from five open sources kept side by side: daily aerosol optical depth since 2001 (CERES SYN1deg through NASA POWER), dust and visibility reports of Dubai International since 1983 (NOAA), PM2.5 of one ground monitor from 2018 to 2026 (US Department of State through OpenAQ), the Copernicus CAMS forecast model since August 2022, and a NASA simulation from 1980 to 2019. Hazy and dusty days by month, the average year, trends with a significance test, and tests of the models against the ground monitor.</p><p>Made by <a href=\"https://taza.ae/\">Taza</a>, the best map of Dubai property: open, free, with AI chat. Code and updates: <a href=\"https://github.com/taza-ae/dubai-air\">https://github.com/taza-ae/dubai-air</a>.</p>",
   "creators": [
     {
       "name": "Taza"
