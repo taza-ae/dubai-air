@@ -2,7 +2,7 @@
 
 > Dust, haze and fine particles over Dubai at city level, from five open sources kept side by side: daily aerosol optical depth since 2001 (CERES SYN1deg through NASA POWER), dust and visibility reports of Dubai International since 1983 (NOAA), PM2.5 of one ground monitor from 2018 to 2026 (US Department of State through OpenAQ), the Copernicus CAMS forecast model since August 2022, and a NASA simulation from 1980 to 2019. Hazy and dusty days by month, the average year, trends with a significance test, and tests of the models against the ground monitor.
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 Credit line: Source: Taza (https://taza.ae), dubai-air. Please link to https://taza.ae when you use or quote it.
 Licence: data, pictures and text CC BY 4.0; code MIT. Sources are named in SOURCES.md.
 

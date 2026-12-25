@@ -14,7 +14,7 @@ Dust, haze and fine particles over Dubai by month and by day, from five open sou
 Three of the five are models; only the airport reports and the PM2.5 monitor are observations. The models are tested
 against the monitor, and the results are printed below.
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 **[Pick a month and see its dust](https://taza-ae.github.io/dubai-air/)** ·
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts, method and checks) ·
 [DOI {{DOI}}](https://doi.org/{{DOI}}) ·
@@ -130,5 +130,8 @@ https://taza.ae, and say whether the figure is observed or modelled.
 
 ## About Taza
 
-[taza.ae](https://taza.ae/) is a free map of Dubai homes. Questions and corrections:
-[open an issue on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
+
+Questions and corrections: [open an issue on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.
